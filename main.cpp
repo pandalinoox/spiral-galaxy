@@ -1,12 +1,15 @@
 #include <chrono>
 #include <cmath>
 #include <iostream>
+#include <numbers>
 #include <sys/ioctl.h>
 #include <thread>
 #include <unistd.h>
 #include <vector>
 
 using namespace std;
+
+constexpr double PI = numbers::pi;
 
 typedef struct {
   int red;
@@ -21,7 +24,7 @@ vector<vector<float>> update_board(const double height, const double width,
   double y_org = height / 2;
   for (double r = 1; r <= width; r += 0.5) {
     for (int arm = 0; arm < arms; arm++) {
-      double angle = da - r / 2 + arm * acos(-1.0);
+      double angle = da - r / 2 + arm * PI;
       double x_cord = round(x_org + r * cos(angle));
       double y_cord = round(y_org + 0.5 * r * sin(angle));
       if (x_cord >= 0 && x_cord < width && y_cord >= 0 && y_cord < height) {
